@@ -1,0 +1,33 @@
+{
+  "name": "uniops-communication-notification-engine",
+  "alias": "uniops-communication-notification-engine",
+  "displayName": "UniOps Communication & Notification Engine",
+  "description": "Shared multi-channel communication, templates, preferences, dispatch and delivery tracking for UniOps ERP",
+  "version": "1.0.0",
+  "requires_uniops": ">=2.0",
+  "minimum_core": "2.0.0",
+  "dependencies": [],
+  "provides_rbac_roles": [],
+  "no_dues_gate_contributor": false,
+  "migrations_namespace": "comm_",
+  "tier": 0,
+  "author": "Parnika Ventures",
+  "license": "proprietary",
+  "keywords": [
+    "communication",
+    "notifications",
+    "email",
+    "sms",
+    "in-app",
+    "push",
+    "templates",
+    "preferences",
+    "delivery-tracking",
+    "uniops"
+  ],
+  "providers": [
+    "Modules\\UniOpsCommunicationNotification\\Providers\\UniOpsCommunicationNotificationServiceProvider"
+  ],
+  "aliases": {},
+  "files": []
+}

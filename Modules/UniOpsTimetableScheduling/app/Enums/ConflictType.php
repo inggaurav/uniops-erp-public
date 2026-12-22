@@ -1,0 +1,28 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Modules\UniOpsTimetableScheduling\Enums;
+
+enum ConflictType: string
+{
+    case ROOM_CONFLICT = 'ROOM_CONFLICT';
+    case INSTRUCTOR_CONFLICT = 'INSTRUCTOR_CONFLICT';
+    case GROUP_CONFLICT = 'GROUP_CONFLICT';
+    case PARENT_GROUP_CONFLICT = 'PARENT_GROUP_CONFLICT';
+    case ROOM_CAPACITY = 'ROOM_CAPACITY';
+    case ROOM_TYPE_MISMATCH = 'ROOM_TYPE_MISMATCH';
+    case NON_TEACHING_SLOT = 'NON_TEACHING_SLOT';
+    case WORKING_HOURS = 'WORKING_HOURS';
+    case CAMPUS_MISMATCH = 'CAMPUS_MISMATCH';
+    case INSTRUCTOR_UNAVAILABLE = 'INSTRUCTOR_UNAVAILABLE';
+    case MAX_DAILY_EXCEEDED = 'MAX_DAILY_EXCEEDED';
+    case MAX_CONSECUTIVE_EXCEEDED = 'MAX_CONSECUTIVE_EXCEEDED';
+    case MAX_WEEKLY_EXCEEDED = 'MAX_WEEKLY_EXCEEDED';
+    case ROOM_FEATURE_MISMATCH = 'ROOM_FEATURE_MISMATCH';
+
+    public function isHard(): bool
+    {
+        return true;
+    }
+}

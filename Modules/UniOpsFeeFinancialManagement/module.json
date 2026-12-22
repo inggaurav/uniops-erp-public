@@ -1,0 +1,38 @@
+{
+    "name": "UniOpsFeeFinancialManagement",
+    "alias": "uniops-fee-financial-management",
+    "displayName": "UniOps Fee & Financial Management",
+    "description": "Production-grade Academic Fee and Financial Management Engine for UniOps ERP",
+    "version": "1.0.0",
+    "requires_uniops": ">=2.0",
+    "minimum_core": "2.0.0",
+    "tier": 2,
+    "migrations_namespace": "fee_",
+    "dependencies": [
+        "uniops-institutional-hierarchy",
+        "uniops-student-lifecycle-admissions"
+    ],
+    "no_dues_gate_contributor": true,
+    "provides_rbac_roles": [
+        "accountant",
+        "fee-clerk",
+        "finance-officer",
+        "scholarship-officer"
+    ],
+    "author": "Parnika Ventures",
+    "license": "proprietary",
+    "keywords": [
+        "fees",
+        "finance",
+        "receivables",
+        "invoices",
+        "receipts",
+        "payments",
+        "scholarships",
+        "ledger"
+    ],
+    "priority": 6,
+    "providers": [
+        "Modules\\UniOpsFeeFinancialManagement\\Providers\\UniOpsFeeFinancialManagementServiceProvider"
+    ]
+}

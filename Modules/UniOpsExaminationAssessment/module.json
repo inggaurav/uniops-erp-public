@@ -1,0 +1,26 @@
+{
+    "name": "UniOpsExaminationAssessment",
+    "alias": "uniops-examination-assessment",
+    "displayName": "UniOps Examination & Assessment Engine",
+    "version": "1.0.0",
+    "description": "Continuous Internal Assessment (CIA), terminal semester examinations, regulation-scoped assessment schemes, marks entry, moderation, result computation, and revaluation",
+    "requires_uniops": ">=2.0",
+    "minimum_core": "2.0.0",
+    "tier": 3,
+    "dependencies": [
+        "uniops-institutional-hierarchy",
+        "uniops-curriculum-regulation-architecture",
+        "uniops-student-lifecycle-admissions",
+        "uniops-timetable-scheduling",
+        "uniops-academics-attendance"
+    ],
+    "no_dues_gate_contributor": true,
+    "migrations_namespace": "exam_",
+    "author": "Parnika Ventures",
+    "license": "proprietary",
+    "keywords": ["examination", "assessment", "marks", "grades", "moderation", "revaluation", "results"],
+    "priority": 18,
+    "providers": [
+        "Modules\\UniOpsExaminationAssessment\\Providers\\UniOpsExaminationAssessmentServiceProvider"
+    ]
+}

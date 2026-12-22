@@ -1,0 +1,22 @@
+{
+    "name": "UniOpsAcademicsAttendance",
+    "alias": "uniops-academics-attendance",
+    "displayName": "UniOps Academics & Attendance Engine",
+    "version": "1.0.0",
+    "description": "Student course enrolment, timetable session linking, faculty attendance marking, finalization, post-finalization audit corrections, and attendance calculations",
+    "requires_uniops": ">=2.0",
+    "minimum_core": "2.0.0",
+    "dependencies": [
+        "uniops-institutional-hierarchy",
+        "uniops-curriculum-regulation-architecture",
+        "uniops-student-lifecycle-admissions",
+        "uniops-timetable-scheduling"
+    ],
+    "providers": [
+        "Modules\\UniOpsAcademicsAttendance\\Providers\\UniOpsAcademicsAttendanceServiceProvider"
+    ],
+    "migrations_namespace": "acad_",
+    "tier": 3,
+    "author": "Parnika Ventures",
+    "license": "proprietary"
+}

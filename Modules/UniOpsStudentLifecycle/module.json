@@ -1,0 +1,27 @@
+{
+  "name": "uniops-student-lifecycle-admissions",
+  "alias": "uniops-student-lifecycle-admissions",
+  "displayName": "UniOps Student Lifecycle & Admissions",
+  "version": "1.0.0",
+  "description": "Comprehensive Student Lifecycle Management, Admission Cycles, Multi-stage Application Processing, and Permanent Regulation Binding",
+  "requires_uniops": ">=2.0",
+  "minimum_core": "2.0.0",
+  "dependencies": [
+    "uniops-institutional-hierarchy",
+    "uniops-document-management",
+    "uniops-security-rbac-multicampus",
+    "uniops-curriculum-regulation-architecture"
+  ],
+  "providers": [
+    "Modules\\UniOpsStudentLifecycle\\Providers\\UniOpsStudentLifecycleServiceProvider"
+  ],
+  "provides_rbac_roles": [
+    "admissions_officer",
+    "student_registrar"
+  ],
+  "no_dues_gate_contributor": false,
+  "migrations_namespace": "stud_",
+  "tier": 1,
+  "author": "Parnika Ventures",
+  "license": "proprietary"
+}

@@ -1,0 +1,11 @@
+{
+    "UniOpsInstitutionalHierarchy": true,
+    "UniOpsSecurityRbac": true,
+    "UniOpsCommunicationNotification": true,
+    "UniOpsDocumentManagement": true,
+    "UniOpsCurriculumRegulation": true,
+    "UniOpsStudentLifecycle": true,
+    "UniOpsTimetableScheduling": true,
+    "UniOpsFeeFinancialManagement": true,
+    "UniOpsCrmAdmissions": true
+}

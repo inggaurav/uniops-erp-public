@@ -1,0 +1,84 @@
+{
+    "name": "uniops/erp",
+    "type": "project",
+    "description": "UniOps ERP — Next-Generation University & Higher Education Multi-Campus ERP Platform",
+    "keywords": ["uniops", "erp", "higher-education", "multi-campus", "laravel", "inertia", "react"],
+    "license": "proprietary",
+    "require": {
+        "php": "^8.4",
+        "inertiajs/inertia-laravel": "^3.0",
+        "laravel/framework": "^13.0",
+        "laravel/sanctum": "^4.0",
+        "laravel/tinker": "^3.0",
+        "league/flysystem-aws-s3-v3": "^3.0",
+        "nwidart/laravel-modules": "^13.0",
+        "spatie/laravel-pdf": "^2.13"
+    },
+    "require-dev": {
+        "fakerphp/faker": "^1.23",
+        "laravel/pint": "^1.18",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/",
+            "HiddenLeaf\\": "app/",
+            "HiddenLeaf\\Kernel\\": "packages/hiddenleaf/kernel/src/",
+            "Modules\\UniOpsInstitutionalHierarchy\\": "Modules/UniOpsInstitutionalHierarchy/app/",
+            "Modules\\UniOpsInstitutionalHierarchy\\Database\\Seeders\\": "Modules/UniOpsInstitutionalHierarchy/database/seeders/",
+            "Modules\\UniOpsSecurityRbac\\": "Modules/UniOpsSecurityRbac/app/",
+            "Modules\\UniOpsCommunicationNotification\\": "Modules/UniOpsCommunicationNotification/app/",
+            "Modules\\UniOpsDocumentManagement\\": "Modules/UniOpsDocumentManagement/app/",
+            "Modules\\UniOpsCurriculumRegulation\\": "Modules/UniOpsCurriculumRegulation/app/",
+            "Modules\\UniOpsStudentLifecycle\\": "Modules/UniOpsStudentLifecycle/app/",
+            "Modules\\UniOpsTimetableScheduling\\": "Modules/UniOpsTimetableScheduling/app/",
+            "Modules\\UniOpsFeeFinancialManagement\\": "Modules/UniOpsFeeFinancialManagement/app/",
+            "Modules\\UniOpsCrmAdmissions\\": "Modules/UniOpsCrmAdmissions/app/",
+            "Modules\\UniOpsAcademicsAttendance\\": "Modules/UniOpsAcademicsAttendance/app/",
+            "Modules\\UniOpsExaminationAssessment\\": "Modules/UniOpsExaminationAssessment/app/",
+            "Database\\Factories\\": "database/factories/",
+            "Database\\Seeders\\": "database/seeders/"
+        },
+        "files": [
+            "app/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/",
+            "Modules\\UniOpsInstitutionalHierarchy\\Tests\\": "Modules/UniOpsInstitutionalHierarchy/tests/",
+            "Modules\\UniOpsSecurityRbac\\Tests\\": "Modules/UniOpsSecurityRbac/tests/",
+            "Modules\\UniOpsCommunicationNotification\\Tests\\": "Modules/UniOpsCommunicationNotification/tests/",
+            "Modules\\UniOpsDocumentManagement\\Tests\\": "Modules/UniOpsDocumentManagement/tests/",
+            "Modules\\UniOpsCurriculumRegulation\\Tests\\": "Modules/UniOpsCurriculumRegulation/tests/",
+            "Modules\\UniOpsStudentLifecycle\\Tests\\": "Modules/UniOpsStudentLifecycle/tests/",
+            "Modules\\UniOpsTimetableScheduling\\Tests\\": "Modules/UniOpsTimetableScheduling/tests/",
+            "Modules\\UniOpsFeeFinancialManagement\\Tests\\": "Modules/UniOpsFeeFinancialManagement/tests/",
+            "Modules\\UniOpsCrmAdmissions\\Tests\\": "Modules/UniOpsCrmAdmissions/tests/",
+            "Modules\\UniOpsAcademicsAttendance\\Tests\\": "Modules/UniOpsAcademicsAttendance/tests/",
+            "Modules\\UniOpsExaminationAssessment\\Tests\\": "Modules/UniOpsExaminationAssessment/tests/"
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
+            "@php artisan package:discover --ansi"
+        ],
+        "release:scan": "@php tools/release-scan.php"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "wikimedia/composer-merge-plugin": true
+        },
+        "platform": {
+            "php": "8.4.0"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

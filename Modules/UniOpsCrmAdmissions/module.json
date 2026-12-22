@@ -1,0 +1,24 @@
+{
+  "name": "uniops-crm-admissions",
+  "alias": "uniops-crm-admissions",
+  "displayName": "UniOps CRM & Admissions Funnel",
+  "version": "1.0.0",
+  "description": "Additive CRM module providing admissions funnel stage mapping, lead-to-application linkage, loss reason analytics, and student lifecycle synchronization",
+  "requires_uniops": ">=2.0",
+  "minimum_core": "2.0.0",
+  "dependencies": [
+    "uniops-student-lifecycle-admissions"
+  ],
+  "providers": [
+    "Modules\\UniOpsCrmAdmissions\\Providers\\UniOpsCrmAdmissionsServiceProvider"
+  ],
+  "provides_rbac_roles": [
+    "admissions_counselor",
+    "admissions_lead_manager"
+  ],
+  "no_dues_gate_contributor": false,
+  "migrations_namespace": "crm_adm_",
+  "tier": 1,
+  "author": "Parnika Ventures",
+  "license": "proprietary"
+}

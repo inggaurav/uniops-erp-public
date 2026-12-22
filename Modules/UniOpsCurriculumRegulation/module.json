@@ -1,0 +1,22 @@
+{
+    "name": "UniOpsCurriculumRegulation",
+    "alias": "uniops-curriculum-regulation-architecture",
+    "displayName": "UniOps Curriculum & Regulation Architecture",
+    "description": "Versioned academic programme, regulation, curriculum, course and credit architecture for UniOps ERP",
+    "version": "1.0.0",
+    "requires_uniops": ">=2.0",
+    "minimum_core": "2.0.0",
+    "tier": 1,
+    "migrations_namespace": "curr_",
+    "no_dues_gate_contributor": false,
+    "keywords": ["curriculum", "regulation", "program", "course", "credits", "prerequisites", "grading", "degree-audit"],
+    "priority": 3,
+    "providers": [
+        "Modules\\UniOpsCurriculumRegulation\\Providers\\UniOpsCurriculumRegulationServiceProvider"
+    ],
+    "dependencies": [
+        "uniops-institutional-hierarchy"
+    ],
+    "author": "Parnika Ventures",
+    "license": "proprietary"
+}

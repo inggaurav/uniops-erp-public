@@ -1,0 +1,15 @@
+{
+    "name": "UniOpsDocumentManagement",
+    "alias": "uniops-document-management",
+    "description": "Enterprise Document Management & Digital Locker Engine for UniOps ERP",
+    "version": "1.0.0",
+    "tier": 0,
+    "migrations_namespace": "docs_",
+    "no_dues_gate_contributor": false,
+    "keywords": ["document", "locker", "versioning", "verification", "sharing", "storage", "audit"],
+    "priority": 18,
+    "providers": [
+        "Modules\\UniOpsDocumentManagement\\Providers\\UniOpsDocumentManagementServiceProvider"
+    ],
+    "dependencies": []
+}

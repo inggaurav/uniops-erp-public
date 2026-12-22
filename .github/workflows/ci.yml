@@ -1,0 +1,109 @@
+name: UniOps ERP CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: uniops_erp_test
+          POSTGRES_USER: uniops
+          POSTGRES_PASSWORD: uniops
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U uniops -d uniops_erp_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      APP_ENV: testing
+      APP_DEBUG: false
+      DB_CONNECTION: pgsql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 5432
+      DB_DATABASE: uniops_erp_test
+      DB_USERNAME: uniops
+      DB_PASSWORD: uniops
+      CACHE_STORE: redis
+      SESSION_DRIVER: redis
+      QUEUE_CONNECTION: redis
+      REDIS_HOST: 127.0.0.1
+      REDIS_PORT: 6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: bcmath, mbstring, dom, fileinfo, pdo_pgsql, pdo_sqlite, redis, gd, zip
+          coverage: none
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Create application environment
+        run: cp .env.example .env
+
+      - name: Validate Composer configuration
+        run: composer validate --strict
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-interaction
+
+      - name: Generate application key
+        run: php artisan key:generate
+
+      - name: Audit Composer dependencies
+        run: composer audit
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Migrate and seed PostgreSQL
+        run: php artisan migrate:fresh --seed
+
+      - name: Verify PostgreSQL and Redis integration
+        run: php artisan test --configuration phpunit.pgsql.xml
+
+      - name: Execute test suite
+        run: php artisan test
+
+      - name: Scan release sources
+        run: composer release:scan
+
+      - name: Audit frontend dependencies
+        run: npm audit --audit-level=high
+
+      - name: Verify PHP code style
+        run: ./vendor/bin/pint --test
+
+      - name: Type-check frontend
+        run: npm run lint
+
+      - name: Build frontend
+        run: npm run build

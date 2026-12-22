@@ -1,0 +1,23 @@
+{
+    "name": "UniOpsTimetableScheduling",
+    "alias": "uniops-timetable-scheduling",
+    "displayName": "UniOps Timetable & Scheduling Engine",
+    "description": "Conflict-safe academic timetable generation, room/instructor allocation, and schedule versioning for UniOps ERP",
+    "version": "1.0.0",
+    "requires_uniops": ">=2.0",
+    "minimum_core": "2.0.0",
+    "tier": 2,
+    "migrations_namespace": "tt_",
+    "dependencies": [
+        "uniops-institutional-hierarchy",
+        "uniops-curriculum-regulation-architecture"
+    ],
+    "no_dues_gate_contributor": false,
+    "author": "Parnika Ventures",
+    "license": "proprietary",
+    "keywords": ["timetable", "scheduling", "rooms", "slots", "conflicts", "academic-calendar"],
+    "priority": 16,
+    "providers": [
+        "Modules\\UniOpsTimetableScheduling\\Providers\\UniOpsTimetableSchedulingServiceProvider"
+    ]
+}

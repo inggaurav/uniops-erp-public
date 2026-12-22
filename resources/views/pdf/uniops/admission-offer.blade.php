@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Official Admission Offer Letter</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #1a202c;
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px;
+        }
+        .header {
+            border-bottom: 2px solid #2b6cb0;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .university-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2b6cb0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .sub-header {
+            font-size: 12px;
+            color: #718096;
+        }
+        .offer-badge {
+            display: inline-block;
+            background: #ebf8ff;
+            color: #2b6cb0;
+            font-weight: bold;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .details-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+        }
+        .details-table th, .details-table td {
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 14px;
+        }
+        .details-table th {
+            background-color: #f7fafc;
+            color: #4a5568;
+            width: 35%;
+        }
+        .conditions {
+            background-color: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            padding: 15px;
+            margin: 20px 0;
+            font-size: 13px;
+        }
+        .footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #718096;
+        }
+        .signature-block {
+            margin-top: 40px;
+            text-align: right;
+        }
+        .signature-line {
+            width: 200px;
+            border-bottom: 1px solid #a0aec0;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <div class="university-name">{{ $offer->organization->name ?? 'UniOps University' }}</div>
+            <div class="sub-header">Office of the Registrar & Admissions Directorate</div>
+        </div>
+    </div>
+
+    <div class="offer-badge">OFFICIAL LETTER OF ADMISSION OFFER</div>
+
+    <p>Date: <strong>{{ $offer->created_at ? $offer->created_at->format('F d, Y') : now()->format('F d, Y') }}</strong></p>
+    <p>Offer Reference Number: <strong>{{ $offer->offer_number }}</strong></p>
+    <p>Application Number: <strong>{{ $offer->application->application_number ?? 'N/A' }}</strong></p>
+
+    <p>Dear <strong>{{ $offer->application->applicant->full_name ?? 'Applicant' }}</strong>,</p>
+
+    <p>We are delighted to inform you that your application for admission has been evaluated and approved. On behalf of the University Admissions Committee, we hereby offer you provisional admission to the following academic program:</p>
+
+    <table class="details-table">
+        <tr>
+            <th>Academic Program</th>
+            <td><strong>{{ $offer->program->name ?? 'Program Offering' }}</strong></td>
+        </tr>
+        <tr>
+            <th>Program Code / Short Name</th>
+            <td>{{ $offer->program->code ?? $offer->program->short_name ?? 'N/A' }}</td>
+        </tr>
+        <tr>
+            <th>Campus / Location</th>
+            <td>{{ $offer->application->offering->campus->name ?? 'Main Campus' }}</td>
+        </tr>
+        <tr>
+            <th>Offer Status</th>
+            <td><strong style="color: #2b6cb0;">{{ $offer->status }}</strong></td>
+        </tr>
+        <tr>
+            <th>Offer Expiration Date</th>
+            <td><strong>{{ $offer->expires_at ? $offer->expires_at->format('F d, Y') : 'Valid until further notice' }}</strong></td>
+        </tr>
+    </table>
+
+    @if(!empty($offer->conditions))
+    <div class="conditions">
+        <strong>Conditions of Admission:</strong><br>
+        {{ $offer->conditions }}
+    </div>
+    @endif
+
+    <p>Please log in to your applicant portal at <strong>/apply/dashboard</strong> to accept or decline this offer before the expiration date. Failure to respond before the deadline may result in the forfeiture of your allotted seat.</p>
+
+    <div class="signature-block">
+        <div class="signature-line"></div>
+        <div><strong>Director of Admissions & Registrar</strong></div>
+        <div>{{ $offer->organization->name ?? 'UniOps University' }}</div>
+    </div>
+
+    <div class="footer">
+        <div>Generated by UniOps Student Lifecycle Management Engine</div>
+        <div>Offer Verification Code: {{ $offer->uuid }}</div>
+    </div>
+</body>
+</html>

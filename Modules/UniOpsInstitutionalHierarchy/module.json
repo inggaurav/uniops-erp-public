@@ -1,0 +1,32 @@
+{
+  "name": "uniops-institutional-hierarchy",
+  "alias": "uniops-institutional-hierarchy",
+  "displayName": "UniOps Institutional Hierarchy",
+  "description": "Institutional Governance, Multi-Campus Structures, Schools/Faculties, and Department Hierarchy",
+  "version": "1.0.0",
+  "requires_uniops": ">=2.0",
+  "minimum_core": "2.0.0",
+  "dependencies": [],
+  "provides_rbac_roles": [
+    "super-admin",
+    "campus-admin"
+  ],
+  "no_dues_gate_contributor": false,
+  "migrations_namespace": "inst_",
+  "tier": 0,
+  "author": "Parnika Ventures",
+  "license": "proprietary",
+  "keywords": [
+    "university",
+    "campus",
+    "faculty",
+    "department",
+    "hierarchy",
+    "uniops"
+  ],
+  "priority": 0,
+  "providers": [
+    "Modules\\UniOpsInstitutionalHierarchy\\Providers\\UniOpsInstitutionalHierarchyServiceProvider"
+  ],
+  "files": []
+}

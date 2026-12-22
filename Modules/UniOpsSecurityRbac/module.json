@@ -1,0 +1,53 @@
+{
+  "name": "uniops-security-rbac-multicampus",
+  "alias": "uniops-security-rbac-multicampus",
+  "displayName": "UniOps Security, RBAC & Multi-Campus Access Control",
+  "description": "Role-based, institution-scoped authorization and multi-campus security for UniOps ERP",
+  "version": "1.0.0",
+  "requires_uniops": ">=2.0",
+  "minimum_core": "2.0.0",
+  "dependencies": [],
+  "provides_rbac_roles": [
+    "super-admin",
+    "trust-chancellor",
+    "university-admin",
+    "campus-admin",
+    "campus-director",
+    "faculty-dean",
+    "faculty-admin",
+    "faculty",
+    "department-head",
+    "hod-academic-coordinator",
+    "department-admin",
+    "staff-admin",
+    "admissions-counsellor",
+    "registrar",
+    "finance-officer",
+    "exam-controller",
+    "student",
+    "parent",
+    "librarian",
+    "warden",
+    "transport-officer",
+    "training-placement-officer",
+    "auditor"
+  ],
+  "no_dues_gate_contributor": true,
+  "migrations_namespace": "rbac_",
+  "tier": 0,
+  "author": "Parnika Ventures",
+  "license": "proprietary",
+  "keywords": [
+    "security",
+    "rbac",
+    "multi-campus",
+    "authorization",
+    "scopes",
+    "uniops"
+  ],
+  "priority": 1,
+  "providers": [
+    "Modules\\UniOpsSecurityRbac\\Providers\\UniOpsSecurityRbacServiceProvider"
+  ],
+  "files": []
+}
